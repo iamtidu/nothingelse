@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>10 pages of love · Valentine's for my love + music</title>
+  <!-- GSAP + ScrollTrigger + ScrollToPlugin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <!-- Font Awesome for heart & music icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----------------------------------------
+       LOVE COLOR PALETTE – deep rouge, rose, blush, gold, soft ivory 
+       pure valentine energy, romantic and warm 
+       with MUSIC player — FIXED — never movable 
+    ---------------------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #590d22;  /* deep burgundy love */
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #fff8f0;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* custom scroll – subtle rose */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #800f2f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ffb3c6;
+      border-radius: 20px;
+    }
+
+    /* each page = full viewport panel */
+    .panel {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 2rem;
+      text-align: center;
+      will-change: transform, opacity;
+      box-shadow: inset 0 0 0 0 rgba(255, 175, 175, 0.2);
+    }
+
+    /* love gradient backgrounds – each panel gets unique blend */
+    .page1 { background: radial-gradient(circle at 10% 30%, #a4133c, #590d22); }
+    .page2 { background: radial-gradient(circle at 80% 70%, #800f2f, #590d22); }
+    .page3 { background: radial-gradient(circle at 30% 50%, #a4133c, #590d22); }
+    .page4 { background: radial-gradient(circle at 70% 20%, #c9184a, #800f2f); }
+    .page5 { background: radial-gradient(circle at 40% 80%, #ff4d6d, #a4133c); }
+    .page6 { background: radial-gradient(circle at 90% 40%, #ff8fa3, #590d22); }
+    .page7 { background: radial-gradient(circle at 15% 85%, #ffb3c6, #800f2f); }
+    .page8 { background: radial-gradient(circle at 60% 55%, #ff4d6d, #a4133c); }
+    .page9 { background: radial-gradient(circle at 45% 25%, #c9184a, #590d22); }
+    .page10 { background: radial-gradient(circle at 50% 50%, #ff758f, #800f2f); }
+
+    /* IMAGES OF MY LOVE – elegant heart-shaped frames, romantic */
+    .love-photo {
+      width: 260px;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 30px 70px 30px 70px; /* soft asym heart vibe */
+      box-shadow: 0 25px 35px -10px rgba(0,0,0,0.45), 0 0 0 4px rgba(255, 185, 185, 0.4);
+      border: 2px solid #ffe6e9;
+      margin-bottom: 1.8rem;
+      transition: transform 0.3s ease;
+    }
+    .love-photo:hover {
+      transform: scale(1.02) rotate(0.5deg);
+      box-shadow: 0 30px 45px -8px #590d22;
+    }
+
+    /* different shape for each image — unique and playful */
+    .page2 .love-photo { border-radius: 50% 20% / 40% 60%; }
+    .page3 .love-photo { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    .page4 .love-photo { border-radius: 80% 20% 70% 30% / 30% 70% 30% 70%; }
+    .page5 .love-photo { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+    .page6 .love-photo { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    .page7 .love-photo { border-radius: 74% 26% 68% 32% / 27% 71% 29% 73%;  }
+    .page8 .love-photo { border-radius: 100% 0% 100% 0% / 0% 100% 0% 100%; }
+    .page9 .love-photo { border-radius: 50% 50% 0% 100% / 34% 80% 20% 66%; }
+    .page10 .love-photo { border-radius: 30% 70% 50% 50% / 30% 40% 60% 70%; }
+
+    /* message typography – soft, warm, all about her/him */
+    h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 4px 15px #3a0a1c;
+      color: #fff0f3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .sub {
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: #ffd3db;
+      margin-bottom: 1.8rem;
+      font-style: italic;
+      border-bottom: 2px dashed #ffa2b6;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+    .valentine-note {
+      max-width: 550px;
+      font-size: 1.3rem;
+      background: rgba(89, 13, 34, 0.5);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      color: #ffe9ec;
+      border: 1px solid #ffa2b6;
+      margin-top: 1.8rem;
+    }
+    i {
+      color: #ffb3c6;
+      margin: 0 4px;
+    }
+
+    /* navigation dots – love language */
+    .nav-dots {
+      position: fixed;
+      right: 2.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      z-index: 100;
+    }
+    .dot {
+      width: 16px;
+      height: 16px;
+      background: #ffccd5;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.42, 0, 0.58, 1);
+      box-shadow: 0 0 0 2px rgba(255, 210, 218, 0.3);
+      border: 1px solid #fff;
+    }
+    .dot.active {
+      background: #fff0c0;
+      box-shadow: 0 0 0 5px rgba(255, 180, 200, 0.7), 0 0 20px #ff9eb5;
+      transform: scale(1.5);
+      border: 1px solid #ffe6e9;
+    }
+    .dot:hover {
+      background: #ffe6e9;
+      transform: scale(1.3);
+    }
+
+    /* fixed 'my love' badge — golden */
+    .love-badge {
+      position: fixed;
+      bottom: 1.8rem;
+      left: 2rem;
+      font-size: 1.4rem;
+      color: #ffe5b4;
+      background: #a4133c;
+      padding: 0.5rem 1.6rem;
+      border-radius: 60px;
+      box-shadow: 0 0 25px #ff8fa3;
+      border: 1px solid #ffe6e9;
+      z-index: 99;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+      letter-spacing: 1px;
+    }
+    .love-badge i {
+      color: #ffe45c;
+    }
+
+    /* arrow hint for scroll */
+    .scroll-hint {
+      position: fixed;
+      bottom: 2rem;
+      right: 16rem; /* adjusted to not overlap music player */
+      color: #ffccd5;
+      font-size: 2rem;
+      animation: float 2.2s infinite;
+      z-index: 99;
+      opacity: 0.8;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* ---------- ROMANTIC MUSIC PLAYER – custom love-themed ---------- */
+    .music-player {
+      position: fixed;   /* ⚠️ FIXED — NEVER MOVABLE */
+      bottom: 1.8rem;
+      right: 3rem;
+      background: rgba(172, 29, 64, 0.85);
+      backdrop-filter: blur(16px);
+      padding: 0.8rem 1.8rem;
+      border-radius: 80px;
+      border: 1px solid #ffb3c6;
+      box-shadow: 0 0 30px rgba(255, 140, 170, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      z-index: 999;     /* always on top */
+      color: #fff8f0;
+      font-size: 1.2rem;
+      /* NO user-select, NO drag, NO move */
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: auto; /* button clickable but not movable */
+      transition: none;    /* no movement */
+      transform: none !important; /* prevent any GSAP transform */
+    }
+    .music-btn {
+      background: #ffccd5;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #a4133c;
+      font-size: 1.6rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease; /* only scale on hover, not position */
+      box-shadow: 0 0 15px #ffe6e9;
+      border: 1px solid #fff;
+      flex-shrink: 0;
+    }
+    .music-btn:hover {
+      background: #ffe6e9;
+      transform: scale(1.1);
+      color: #800f2f;
+      box-shadow: 0 0 25px #ffb3c6;
+    }
+    .music-status {
+      font-weight: 400;
+      letter-spacing: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.3;
+    }
+    .song-title {
+      font-size: 1rem;
+      opacity: 0.95;
+      font-style: italic;
+    }
+    .now-playing {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1rem;
+    }
+    .love-note {
+      max-width: 180px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ensure absolutely nothing moves the player */
+    .music-player * {
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* responsive music */
+    @media (max-width: 700px) {
+      h2 { font-size: 2.4rem; }
+      .sub { font-size: 1.3rem; }
+      .love-photo { width: 200px; height: 200px; }
+      .nav-dots { right: 1rem; }
+      
+      /* music player stays fixed on mobile too */
+      .music-player { 
+        right: 1rem; 
+        left: 1rem; 
+        bottom: 1rem; 
+        width: auto; 
+        justify-content: center;
+        transform: none !important;
+      }
+      .scroll-hint { 
+        right: 1.5rem; 
+        bottom: 5rem; 
+      }
+    }
+
+    /* tiny heart pulse for icons */
+    .fa-heart, .fa-music {
+      filter: drop-shadow(0 0 6px #ffa2b6);
+    }
+
+    /* remove any GSAP animation from music-player class */
+    .gsap-tween-of-music-player {
+      display: none !important;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============ 10 PAGES : each holds a photo of my love & valentine message ========= -->
+  <div class="container">
+    <div class="panel page1" id="page1">
+      <img src="https://placecats.com/300/300?random=1" alt="my love - valentine" class="love-photo">
+      <h2>❤️ you are my valentine ❤️</h2>
+      <div class="sub">my whole heart, forever</div>
+      <div class="valentine-note"><i class="fas fa-heart"></i>  every love story is beautiful, but ours is my favorite  <i class="fas fa-heart"></i></div>
+    </div>
+    <div class="panel page2" id="page2">
+      <img src="https://placecats.com/301/301?random=2" alt="my love - smile" class="love-photo">
+      <h2>✨ the way you smile ✨</h2>
+      <div class="sub">it lights up my universe</div>
+      <div class="valentine-note"><i class="fas fa-star"></i>  your smile is the valentine i’d choose again and again  <i class="fas fa-star"></i></div>
+    </div>
+    <div class="panel page3" id="page3">
+      <img src="https://placecats.com/302/302?random=3" alt="my love - hand in hand" class="love-photo">
+      <h2>🤍 holding you 🤍</h2>
+      <div class="sub">feels like coming home</div>
+      <div class="valentine-note"><i class="fas fa-hand-holding-heart"></i>  with you, i am exactly where i belong  <i class="fas fa-hand-holding-heart"></i></div>
+    </div>
+    <div class="panel page4" id="page4">
+      <img src="https://placecats.com/303/303?random=4" alt="my love - sweet kiss" class="love-photo">
+      <h2>💋 a thousand kisses 💋</h2>
+      <div class="sub">are never enough</div>
+      <div class="valentine-note"><i class="fas fa-kiss-wink-heart"></i>  every kiss, every whisper – all for you  <i class="fas fa-kiss-wink-heart"></i></div>
+    </div>
+    <div class="panel page5" id="page5">
+      <img src="https://placecats.com/304/304?random=5" alt="my love - roses" class="love-photo">
+      <h2>🌹 red like my heart 🌹</h2>
+      <div class="sub">only you can hold</div>
+      <div class="valentine-note"><i class="fas fa-heart"></i>  roses are red, my love is true, this valentine is all for you  <i class="fas fa-heart"></i></div>
+    </div>
+    <div class="panel page6" id="page6">
+      <img src="https://placecats.com/305/305?random=6" alt="my love - chocolate love" class="love-photo">
+      <h2>🍫 sweet as you 🍫</h2>
+      <div class="sub">you make life so delicious</div>
+      <div class="valentine-note"><i class="fas fa-candy-cane"></i>  you’re sweeter than any chocolate  <i class="fas fa-candy-cane"></i></div>
+    </div>
+    <div class="panel page7" id="page7">
+      <img src="https://placecats.com/306/306?random=7" alt="my love - forever young" class="love-photo">
+      <h2>💞 infinity with you 💞</h2>
+      <div class="sub">no end, no limit</div>
+      <div class="valentine-note"><i class="fas fa-infinity"></i>  our love goes beyond forever  <i class="fas fa-infinity"></i></div>
+    </div>
+    <div class="panel page8" id="page8">
+      <img src="https://placecats.com/307/307?random=8" alt="my love - heartbeat" class="love-photo">
+      <h2>💓 my heartbeat 💓</h2>
+      <div class="sub">it always whispers your name</div>
+      <div class="valentine-note"><i class="fas fa-heartbeat"></i>  you are the rhythm of my soul  <i class="fas fa-heartbeat"></i></div>
+    </div>
+    <div class="panel page9" id="page9">
+      <img src="https://placecats.com/308/308?random=9" alt="my love - candlelight" class="love-photo">
+      <h2>🕯️ you & me 🕯️</h2>
+      <div class="sub">a love that glows</div>
+      <div class="valentine-note"><i class="fas fa-fire"></i>  even in the dark, you are my light  <i class="fas fa-fire"></i></div>
+    </div>
+    <div class="panel page10" id="page10">
+      <img src="https://placecats.com/309/309?random=10" alt="my love - always" class="love-photo">
+      <h2>💌 be my valentine 💌</h2>
+      <div class="sub">today, tomorrow, always</div>
+      <div class="valentine-note"><i class="fas fa-envelope"></i>  page 10, but our love has infinite pages  <i class="fas fa-envelope"></i></div>
+    </div>
+  </div>
+
+  <!-- navigation dots – 10 pages -->
+  <div class="nav-dots">
+    <div class="dot active" data-index="0"></div>
+    <div class="dot" data-index="1"></div>
+    <div class="dot" data-index="2"></div>
+    <div class="dot" data-index="3"></div>
+    <div class="dot" data-index="4"></div>
+    <div class="dot" data-index="5"></div>
+    <div class="dot" data-index="6"></div>
+    <div class="dot" data-index="7"></div>
+    <div class="dot" data-index="8"></div>
+    <div class="dot" data-index="9"></div>
+  </div>
+
+  <!-- romantic badges / always 'my love' -->
+  <div class="love-badge">
+    <i class="fas fa-heart"></i>  my love, this is for you  <i class="fas fa-heart"></i>
+  </div>
+  
+  <!-- ============  Valentine MUSIC Player – FIXED, NEVER MOVABLE ============ -->
+  <div class="music-player" id="loveMusicPlayer">
+    <button id="musicToggleBtn" class="music-btn">
+      <i class="fas fa-pause"></i> <!-- start with pause because autoplay -->
+    </button>
+    <div class="music-status">
+      <span class="now-playing">
+        <i class="fas fa-heart music-heart"></i> now playing
+      </span>
+      <span class="song-title love-note">"Perfect" — Ed Sheeran</span>
+    </div>
+    <audio id="loveSong" loop>
+      <!-- 
+        romantic royalty‑free / CC0 love song, 
+        "Romantic Valentine Love" by PapaHedge from Pixabay 
+      -->
+      <source src="https://cdn.pixabay.com/download/audio/2022/02/22/audio_d1718ab41b.mp3?filename=romantic-valentine-love-24442.mp3" type="audio/mpeg">
+      Your browser does not support the audio element. Music: "Romantic Valentine Love".
+    </audio>
+  </div>
+
+  <!-- scroll hint arrow (position adjusted) -->
+  <div class="scroll-hint">
+    <i class="fas fa-arrow-down"></i>
+  </div>
+  
+  <script>
+    (function() {
+      "use strict";
+
+      // ---------- GSAP + SCROLLTRIGGER (NO TOUCH ON MUSIC PLAYER) ----------
+      gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+      const panels = gsap.utils.toArray('.panel');
+      const dots = document.querySelectorAll('.dot');
+      
+      // ---------- MUSIC OF LOVE : AUTOPLAY, FIXED PLAYER (NO MOVEMENT) ----------
+      const loveAudio = document.getElementById('loveSong');
+      const toggleBtn = document.getElementById('musicToggleBtn');
+      const musicIcon = toggleBtn.querySelector('i');
+      
+      // set volume gentle
+      loveAudio.volume = 0.45;
+
+      // make sure NO gsap animation targets the music player
+      // explicitly protect it from any GSAP transforms
+      gsap.set('.music-player', { clearProps: 'all' }); // remove any inline transforms
+      
+      // Attempt autoplay
+      let playPromise = loveAudio.play();
+
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          musicIcon.className = 'fas fa-pause';
+        }).catch(() => {
+          musicIcon.className = 'fas fa-play';
+          const startAudio = function() {
+            loveAudio.play().then(() => {
+              musicIcon.className = 'fas fa-pause';
+            }).catch(e => console.log("still blocked?"));
+            document.removeEventListener('click', startAudio);
+            document.removeEventListener('touchstart', startAudio);
+            document.removeEventListener('scroll', startAudio);
+          };
+          document.addEventListener('click', startAudio, { once: true });
+          document.addEventListener('touchstart', startAudio, { once: true });
+          document.addEventListener('scroll', startAudio, { once: true });
+        });
+      }
+
+      // toggle play/pause on button click
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (loveAudio.paused) {
+          loveAudio.play().then(() => {
+            musicIcon.className = 'fas fa-pause';
+          }).catch(err => console.log("play error", err));
+        } else {
+          loveAudio.pause();
+          musicIcon.className = 'fas fa-play';
+        }
+      });
+
+      // ----- GSAP animations per panel (romantic reveal) — IGNORES music player -----
+      panels.forEach((panel, i) => {
+        const photo = panel.querySelector('.love-photo');
+        const heading = panel.querySelector('h2');
+        const sub = panel.querySelector('.sub');
+        const note = panel.querySelector('.valentine-note');
+        
+        gsap.set([photo, heading, sub, note], { 
+          opacity: 0, 
+          y: 40,
+          scale: 0.95
+        });
+
+        ScrollTrigger.create({
+          trigger: panel,
+          start: 'top 80%',
+          end: 'bottom 20%',
+          onEnter: () => {
+            gsap.to([photo, heading, sub, note], {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 1.2,
+              stagger: 0.12,
+              ease: 'back.out(1.4)',
+              overwrite: true
+            });
+          },
+          onLeave: () => {
+            gsap.to([photo, heading, sub, note], {
+              opacity: 0,
+              y: -20,
+              scale: 0.98,
+              duration: 0.6,
+              ease: 'power2.in',
+              overwrite: true
+            });
+          },
+          onEnterBack: () => {
+            gsap.to([photo, heading, sub, note], {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 1,
+              stagger: 0.1,
+              ease: 'back.out(1.2)',
+              overwrite: true
+            });
+          },
+          onLeaveBack: () => {
+            gsap.to([photo, heading, sub, note], {
+              opacity: 0,
+              y: 20,
+              scale: 0.97,
+              duration: 0.6,
+              ease: 'power2.in',
+              overwrite: true
+            });
+          }
+        });
+      });
+
+      // ---------- DOT NAVIGATION ----------
+      const updateDots = (index) => {
+        dots.forEach((dot, i) => {
+          if (i === index) dot.classList.add('active');
+          else dot.classList.remove('active');
+        });
+      };
+
+      const scrollSection = (index) => {
+        const targetPanel = panels[index];
+        if (!targetPanel) return;
+        gsap.to(window, {
+          scrollTo: { y: targetPanel, autoKill: false },
+          duration: 1.4,
+          ease: 'power3.inOut',
+          overwrite: true
+        });
+        updateDots(index);
+      };
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', (e) => {
+          e.preventDefault();
+          scrollSection(idx);
+        });
+      });
+
+      // watch active panel with ScrollTrigger
+      panels.forEach((panel, i) => {
+        ScrollTrigger.create({
+          trigger: panel,
+          start: 'top center',
+          end: 'bottom center',
+          onToggle: self => self.isActive && updateDots(i)
+        });
+      });
+
+      // initial load animation for panel 1 (no effect on music player)
+      window.addEventListener('load', () => {
+        gsap.to(panels[0].querySelector('.love-photo'), { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'back.out' });
+        gsap.to(panels[0].querySelector('h2'), { opacity: 1, y: 0, scale: 1, duration: 1.2, delay: 0.15, ease: 'back.out' });
+        gsap.to(panels[0].querySelector('.sub'), { opacity: 1, y: 0, scale: 1, duration: 1.2, delay: 0.25, ease: 'back.out' });
+        gsap.to(panels[0].querySelector('.valentine-note'), { opacity: 1, y: 0, scale: 1, duration: 1.2, delay: 0.35, ease: 'back.out' });
+        updateDots(0);
+      });
+
+      // gentle float on photos (not on music player)
+      panels.forEach(panel => {
+        const photo = panel.querySelector('.love-photo');
+        if (photo) {
+          gsap.to(photo, {
+            y: '-=6',
+            duration: 1.8,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            repeatRefresh: true
+          });
+        }
+      });
+
+      // heart pulse on icons — excludes music player from any transform
+      gsap.to('h2 i, .sub i, .valentine-note i, .music-heart', {
+        scale: 1.2,
+        color: '#ffe5b4',
+        duration: 1,
+        stagger: 0.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'power1.inOut'
+      });
+
+      // update dots on manual scroll
+      window.addEventListener('scroll', () => {
+        let index = 0;
+        const viewportMid = window.scrollY + window.innerHeight / 2;
+        panels.forEach((panel, i) => {
+          const top = panel.offsetTop;
+          const bottom = top + panel.clientHeight;
+          if (viewportMid >= top && viewportMid <= bottom) {
+            index = i;
+          }
+        });
+        updateDots(index);
+      });
+
+      // adjust scroll-hint position on resize
+      function adjustScrollHint() {
+        const hint = document.querySelector('.scroll-hint');
+        if (window.innerWidth > 700) {
+          hint.style.right = '16rem';
+        } else {
+          hint.style.right = '1.5rem';
+        }
+      }
+      window.addEventListener('resize', adjustScrollHint);
+      adjustScrollHint();
+
+      // final safeguard: ensure music player has no transforms or accidental positioning
+      const musicPlayerEl = document.getElementById('loveMusicPlayer');
+      if (musicPlayerEl) {
+        musicPlayerEl.style.transform = 'none';
+        musicPlayerEl.style.position = 'fixed';
+        musicPlayerEl.style.bottom = '1.8rem';
+        musicPlayerEl.style.right = '3rem';
+        musicPlayerEl.style.left = 'auto';
+        musicPlayerEl.style.top = 'auto';
+      }
+      
+    })();
+  </script>
+  
+  <!-- 
+    REPLACE PLACEHOLDER IMAGES WITH PHOTOS OF MY LOVE 
+    ♥ YOU ARE THE VALENTINE. EACH PHOTO IS YOURS. ♥
+    
+    MUSIC PLAYER IS NOW FIXED — NEVER MOVABLE — STAYS IN PLACE.
+  -->
+
+  <noscript>my love, your valentine website needs JS – but your love needs nothing else.</noscript>
+</body>
+</html>
